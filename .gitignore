@@ -1,0 +1,9 @@
+.bridge-token
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+.cccc/
+dist/
+node_modules/

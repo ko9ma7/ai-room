@@ -1,0 +1,1 @@
+{"name":"AI Room — AI 단톡방","short_name":"AI Room","description":"CCCC 기반 개인 AI 협업 채팅","start_url":"./","scope":"./","display":"standalone","background_color":"#101728","theme_color":"#101728","icons":[{"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png"}]}

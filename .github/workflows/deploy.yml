@@ -1,0 +1,38 @@
+name: Deploy AI Room
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Validate and stage public files only
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node --check assets/app.js
+          python -m unittest discover -s tests
+          mkdir -p dist
+          cp index.html 404.html site.webmanifest robots.txt dist/
+          cp -r assets dist/
+          touch dist/.nojekyll
+          python prepare_pages.py "$BASE_URL"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
